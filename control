@@ -1,9 +1,9 @@
-Package: com.custom.iosgameboosterhud
-Name: iOS Game Booster HUD
-Version: 1.1.0
-Architecture: iphoneos-arm
-Description: Tối ưu cảm ứng, giữ độ sáng & FPS cho game/app kèm nút bật/tắt nổi nhanh trên màn hình.
-Maintainer: CustomDev
-Author: CustomDev
+Package: com.yourname.gamebooster
+Name: Game Booster HUD
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: iOS Game Booster HUD, performance and touch tweak
+Maintainer: YourName
+Author: YourName
 Section: Tweaks
-Depends: mobilesubstrate (>= 0.9.5000), preferenceloader, firmware (>= 12.0)
+Depends: mobilesubstrate | preferenceloader
