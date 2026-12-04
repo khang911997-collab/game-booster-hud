@@ -8,72 +8,20 @@
 			<key>cell</key>
 			<string>PSGroupCell</string>
 			<key>label</key>
-			<string>Điều khiển nhanh</string>
+			<string>Game Booster</string>
 		</dict>
 		<dict>
 			<key>cell</key>
 			<string>PSSwitchCell</string>
 			<key>default</key>
 			<true/>
-			<key>defaults</key>
-			<string>com.custom.iosgameboosterhud</string>
 			<key>key</key>
 			<string>enabled</string>
 			<key>label</key>
-			<string>Kích hoạt tối ưu</string>
-			<key>PostNotification</key>
-			<string>com.custom.iosgameboosterhud/ReloadPrefs</string>
-		</dict>
-		<dict>
-			<key>cell</key>
-			<string>PSSwitchCell</string>
-			<key>default</key>
-			<true/>
-			<key>defaults</key>
-			<string>com.custom.iosgameboosterhud</string>
-			<key>key</key>
-			<string>showFloatingHUD</string>
-			<key>label</key>
-			<string>Hiển thị nút nổi trên màn hình</string>
-			<key>PostNotification</key>
-			<string>com.custom.iosgameboosterhud/ReloadPrefs</string>
-		</dict>
-		<dict>
-			<key>cell</key>
-			<string>PSGroupCell</string>
-			<key>label</key>
-			<string>Tùy chọn chi tiết</string>
-		</dict>
-		<dict>
-			<key>cell</key>
-			<string>PSSwitchCell</string>
-			<key>default</key>
-			<true/>
-			<key>defaults</key>
-			<string>com.custom.iosgameboosterhud</string>
-			<key>key</key>
-			<string>preventDimming</string>
-			<key>label</key>
-			<string>Tắt tự động giảm độ sáng</string>
-			<key>PostNotification</key>
-			<string>com.custom.iosgameboosterhud/ReloadPrefs</string>
-		</dict>
-		<dict>
-			<key>cell</key>
-			<string>PSSwitchCell</string>
-			<key>default</key>
-			<true/>
-			<key>defaults</key>
-			<string>com.custom.iosgameboosterhud</string>
-			<key>key</key>
-			<string>maxTouchAndFPS</string>
-			<key>label</key>
-			<string>Tối ưu cảm ứng &amp; FPS tối đa</string>
-			<key>PostNotification</key>
-			<string>com.custom.iosgameboosterhud/ReloadPrefs</string>
+			<string>Enable Tweak</string>
 		</dict>
 	</array>
 	<key>title</key>
-	<string>iOS Game Booster HUD</string>
+	<string>Game Booster</string>
 </dict>
 </plist>
