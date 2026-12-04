@@ -15,45 +15,10 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Install build dependencies and ldid
-        run: |
-          sudo apt-get update -y
-          sudo apt-get install -y --no-install-recommends \
-            build-essential \
-            ca-certificates \
-            clang \
-            curl \
-            dpkg-dev \
-            fakeroot \
-            git \
-            lld \
-            perl \
-            python3 \
-            unzip \
-            xz-utils
-
-                    LDID_URL=$(curl -fsSL https://api.github.com/repos/ProcursusTeam/ldid/releases/latest | grep -Eo '"browser_download_url":[[:space:]]*"[^"]*linux[^"]*x86_64[^"]*"' | head -n1 | cut -d'"' -f4)
-          if [ -z "$LDID_URL" ]; then
-            LDID_URL=$(curl -fsSL https://api.github.com/repos/theos/ldid/releases/latest | grep -Eo '"browser_download_url":[[:space:]]*"[^"]*linux[^"]*x86_64[^"]*"' | head -n1 | cut -d'"' -f4)
-          fi
-          test -n "$LDID_URL"
-          curl -fsSL -o /tmp/ldid "$LDID_URL"
-          sudo install -m 0755 /tmp/ldid /usr/local/bin/ldid
-          ldid -h || true
-
-      - name: Setup Theos
-        env:
-          THEOS: /opt/theos
-        run: |
-          git clone --depth=1 https://github.com/theos/theos.git "$THEOS"
-          echo "THEOS=$THEOS" >> "$GITHUB_ENV"
-          echo "$THEOS/bin" >> "$GITHUB_PATH"
-
-      - name: Build DEB Package
-        env:
-          THEOS: /opt/theos
-        run: |
-          make package FINALPACKAGE=1
+      - name: Build DEB with Theos
+        uses: theos/action@v1
+        with:
+          make-args: package FINALPACKAGE=1
 
       - name: Upload DEB Artifact
         uses: actions/upload-artifact@v4
