@@ -8,30 +8,51 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          submodules: recursive
 
-      - name: Setup Theos & iOS SDKs
+      - name: Install build dependencies and ldid
         run: |
-          sudo apt-get update
-          sudo apt-get install -y fakeroot build-essential curl git unzip ldid
-          git clone --recursive https://github.com/theos/theos.git $HOME/theos
-          mkdir -p $HOME/theos/sdks
-          curl -L https://github.com/theos/sdks/archive/refs/heads/master.zip -o sdks.zip
-          unzip -q sdks.zip
-          cp -r sdks-master/*.sdk $HOME/theos/sdks/
+          sudo apt-get update -y
+          sudo apt-get install -y --no-install-recommends \
+            build-essential \
+            ca-certificates \
+            clang \
+            curl \
+            dpkg-dev \
+            fakeroot \
+            git \
+            lld \
+            perl \
+            python3 \
+            unzip \
+            xz-utils
 
-      - name: Build DEB Packages
+          curl -fsSL -o /tmp/ldid https://github.com/theos/ldid/releases/latest/download/ldid-linux-x86_64
+          sudo install -m 0755 /tmp/ldid /usr/local/bin/ldid
+          ldid -h || true
+
+      - name: Setup Theos
         env:
-          THEOS: ${{ github.workspace }}/theos_env
+          THEOS: /opt/theos
         run: |
-          ln -s $HOME/theos $THEOS
-          make clean package FINALPACKAGE=1
-          make clean package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless
+          git clone --depth=1 https://github.com/theos/theos.git "$THEOS"
+          echo "THEOS=$THEOS" >> "$GITHUB_ENV"
+          echo "$THEOS/bin" >> "$GITHUB_PATH"
 
-      - name: Upload DEB Artifacts
+      - name: Build DEB Package
+        env:
+          THEOS: /opt/theos
+        run: |
+          make package FINALPACKAGE=1
+
+      - name: Upload DEB Artifact
         uses: actions/upload-artifact@v4
         with:
           name: ios-game-booster-hud-deb
           path: packages/*.deb
+          if-no-files-found: error
